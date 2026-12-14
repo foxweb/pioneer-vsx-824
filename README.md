@@ -160,4 +160,12 @@ curl -sS "http://${BRIDGE_HOST}/setupapp/pioneer/asp/BrowseXML/loginXML.asp?mac=
 
 Первая команда должна вернуть IP вашего каталога, вторая — адрес станции, третья — XML со списком.
 
-Файл `moscow-fm.ini` — пример списка FM-станций для такого каталога (не обязателен для моста).
+Файл [`moscow-fm.ini`](moscow-fm.ini) — готовый каталог московских FM для [Viritin](https://github.com/Lueffe/viritin) (не обязателен для TCP-моста). Скопируйте в `config/stations.ini` (или укажите путь в `viritin.ini`) и включите локальный список станций.
+
+Формат строки как в документации Viritin:
+
+```ini
+Название станции=http://поток|https://url-логотипа.png
+```
+
+Логотип опционален; Viritin подгоняет JPEG/PNG/GIF под экран ресивера. В `moscow-fm.ini` для всех станций уже указаны URL иконок (сайты вещателей, [Radio Browser](https://www.radio-browser.info/) и открытые изображения).
