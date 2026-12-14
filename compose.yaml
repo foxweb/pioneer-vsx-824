@@ -1,0 +1,10 @@
+services:
+  pioneer-remote:
+    build: .
+    image: pioneer-vsx-824:local
+    container_name: pioneer-vsx-824
+    restart: unless-stopped
+    env_file:
+      - .env
+    ports:
+      - "${PORT:-8765}:${PORT:-8765}"

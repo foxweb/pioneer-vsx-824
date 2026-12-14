@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>VSX-824</title>
+  <link rel="stylesheet" href="app.css">
+</head>
+<body>
+  <main>
+    <header>
+      <div>
+        <h1><span id="model" class="kicker">Pioneer VSX-824</span></h1>
+      </div>
+      <p id="link" class="link">offline</p>
+    </header>
+
+    <section class="display" id="display">
+      <div class="status-line">
+        <p id="power" class="power">—</p>
+        <p id="source" class="source">вход не известен</p>
+      </div>
+      <p class="volume-readout">
+        <span id="db" class="db">—</span>
+        <span id="db-aux" class="db-aux"></span>
+      </p>
+      <p id="screen-title" class="track"></p>
+      <div id="now" class="now" hidden>
+        <p id="song" class="song">
+          <span class="eq" aria-hidden="true"><span></span><span></span><span></span></span>
+          <span id="song-text"></span>
+        </p>
+        <p id="station" class="station"></p>
+        <p id="bitrate" class="bitrate"></p>
+        <p id="elapsed" class="elapsed" data-kind="23"></p>
+      </div>
+      <ol id="screen-list"></ol>
+    </section>
+
+    <section class="transport">
+      <button type="button" id="power-btn" aria-label="Питание">⏻</button>
+      <button type="button" id="mute-btn">Mute</button>
+      <button type="button" id="vol-down" aria-label="Тише">−</button>
+      <button type="button" id="vol-up" aria-label="Громче">+</button>
+    </section>
+
+    <label class="slider">
+      <input id="volume" type="range" min="0" max="70" value="0" disabled>
+      <div class="scale" aria-hidden="true">
+        <span style="--at: 0">0</span>
+        <span style="--at: 10">10</span>
+        <span style="--at: 20">20</span>
+        <span style="--at: 30">30</span>
+        <span style="--at: 40">40</span>
+        <span style="--at: 50">50</span>
+        <span style="--at: 60">60</span>
+        <span style="--at: 70">70</span>
+      </div>
+    </label>
+
+    <section>
+      <h2>Вход</h2>
+      <div id="inputs" class="grid"></div>
+    </section>
+
+    <section>
+      <h2>Режим звука</h2>
+      <div class="grid modes">
+        <button type="button" data-cmd="0005SR">Auto / Direct</button>
+        <button type="button" data-cmd="0010SR">ALC / Standard</button>
+        <button type="button" data-cmd="0100SR">Advanced</button>
+      </div>
+    </section>
+
+    <section class="pad-wrap">
+      <h2>Навигация</h2>
+      <div class="pad">
+        <button type="button" id="nav-up" class="up" aria-label="Предыдущий пункт">▲</button>
+        <button type="button" id="nav-left" class="left" aria-label="Назад">◀</button>
+        <button type="button" id="nav-enter" class="enter" aria-label="Открыть">OK</button>
+        <button type="button" id="nav-right" class="right" aria-label="Открыть">▶</button>
+        <button type="button" id="nav-down" class="down" aria-label="Следующий пункт">▼</button>
+      </div>
+      <div class="transport transport-keys">
+        <button type="button" id="nav-back" aria-label="Назад">↩</button>
+        <button type="button" data-cmd="10PB">Play</button>
+        <button type="button" data-cmd="11PB">Pause</button>
+        <button type="button" data-cmd="20PB">Stop</button>
+      </div>
+    </section>
+
+    <details class="debug">
+      <summary>Консоль отладки</summary>
+      <form id="raw">
+        <input id="raw-cmd" name="cmd" autocomplete="off" spellcheck="false" placeholder="?V" maxlength="12">
+        <button type="submit">Отправить</button>
+      </form>
+      <pre id="log"></pre>
+    </details>
+  </main>
+  <script src="app.js"></script>
+</body>
+</html>
