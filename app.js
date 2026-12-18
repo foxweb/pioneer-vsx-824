@@ -474,7 +474,7 @@ function buildInputs(bitmap) {
   for (let index = 0; index < bitmap.length; index += 1) {
     if (bitmap[index] === "0") continue;
     const code = String(index).padStart(2, "0");
-    if (PASSIVE.has(code)) continue;
+    if (!INPUTS[code] || PASSIVE.has(code)) continue;
     const button = document.createElement("button");
     button.type = "button";
     button.dataset.code = code;
